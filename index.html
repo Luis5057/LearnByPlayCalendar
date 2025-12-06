@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Entry Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #response {
+            margin-top: 10px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <form id="dataForm">
+        <label for="name">Name:</label>
+        <select id="name" name="name" required>
+            <option value="">Select a name</option>
+            <option value="Lexi">Lexi</option>
+            <option value="Rafa">Rafa</option>
+            <option value="Sante">Sante</option>
+            <option value="Cio">Cio</option>
+            <option value="Lane">Lane</option>
+            <option value="Sarah">Sara</option>
+            <option value="Laila">Laila</option>
+            <option value="Amanda">Amanda</option>
+            <!-- Add more names as needed -->
+        </select>
+        
+        <label for="day">Day:</label>
+        <input type="date" id="day" name="day" required>
+        
+        <label for="timeIn">Time In:</label>
+        <input type="time" id="timeIn" name="timeIn" required>
+        
+        <label for="timeOut">Time Out:</label>
+        <input type="time" id="timeOut" name="timeOut" required>
+        
+        <label for="comments">Comments:</label>
+        <textarea id="comments" name="comments" rows="4"></textarea>
+        
+        <button type="submit">Submit</button>
+        <p id="response"></p>
+    </form>
+    <script>
+        document.getElementById('dataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                day: document.getElementById('day').value,
+                timeIn: document.getElementById('timeIn').value,
+                timeOut: document.getElementById('timeOut').value,
+                comments: document.getElementById('comments').value
+            };
+            
+            fetch('https://script.google.com/macros/s/AKfycbx9PluCFwaETarFpHC_RmEiVJMeUnG1jje0nbx9AhNnZlKBoqcgM8kzKpMKLmpAMTEM/exec
+
+', {
+                method: 'POST',
+                body: JSON.stringify(formData),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    document.getElementById('response').textContent = 'Data submitted successfully!';
+                    document.getElementById('dataForm').reset();
+                } else {
+                    document.getElementById('response').textContent = 'Error submitting data. Please try again.';
+                }
+            })
+            .catch(error => {
+                document.getElementById('response').textContent = 'Error: ' + error.message;
+            });
+        });
+    </script>
+</body>
+</html>
